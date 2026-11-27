@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhilasha Sahu | Full Stack &amp; AI/ML Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a090f',
+            surface: '#111019',
+            surfaceLight: '#181624',
+            neonPurple: '#a855f7',
+            neonViolet: '#9333ea',
+          },
+          boxShadow: {
+            'neon': '0 0 25px -5px rgba(168, 85, 247, 0.45)',
+            'neon-strong': '0 0 38px -3px rgba(168, 85, 247, 0.7)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Separate Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#0a090f] text-white antialiased selection:bg-purple-500/30 selection:text-purple-200 relative">
+
+  <!-- Architectural Grid Background Layer -->
+  <div class="fixed inset-0 architectural-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-0 grid-vignette pointer-events-none z-0"></div>
+
+  <!-- Ambient Top Glows -->
+  <div class="fixed top-[-120px] left-[15%] w-[420px] h-[420px] bg-purple-600/15 rounded-full blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed top-[200px] right-[8%] w-[380px] h-[380px] bg-fuchsia-600/15 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-[#161422] border border-purple-500/40 text-white px-5 py-3.5 rounded-2xl shadow-neon flex items-center gap-3 backdrop-blur-xl">
+      <div class="w-7 h-7 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center">
+        <i class="fa-solid fa-check text-xs"></i>
+      </div>
+      <span id="toastMessage" class="text-sm font-medium text-gray-100">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- 1. STICKY TOP NAVBAR -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#0a090f]/85 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="font-display text-2xl font-bold tracking-tight text-white flex items-center group">
+        AS<span class="text-purple-500 group-hover:scale-125 transition-transform inline-block">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#achievements" class="hover:text-white transition-colors">Achievements</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold shadow-neon hover:shadow-neon-strong transition-all duration-300">
+          <span>Contact Me</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-purple-500/40 transition-colors">
+          <i class="fa-solid fa-bars text-base" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0e0c16]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-5 space-y-3">
+      <a href="#about" class="block py-2 text-gray-300 hover:text-purple-400 font-medium">About</a>
+      <a href="#projects" class="block py-2 text-gray-300 hover:text-purple-400 font-medium">Projects</a>
+      <a href="#skills" class="block py-2 text-gray-300 hover:text-purple-400 font-medium">Skills</a>
+      <a href="#achievements" class="block py-2 text-gray-300 hover:text-purple-400 font-medium">Achievements</a>
+      <a href="#contact" class="block py-2 text-gray-300 hover:text-purple-400 font-medium">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="w-full inline-flex justify-center items-center gap-2 px-5 py-3 rounded-full bg-purple-600 text-white text-sm font-semibold shadow-neon">
+          Contact Me →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 2. SPLIT HERO SECTION -->
+    <section class="relative min-h-[calc(100vh-5rem)] flex flex-col justify-center max-w-7xl mx-auto px-6 sm:px-8 pt-10 pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-xs font-semibold tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+            HEY, I'M
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-white leading-[1.08]">
+              Abhilasha Sahu
+            </h1>
+            <p class="font-display text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-purple-400 tracking-tight">
+              Full Stack &amp; AI/ML Developer
+            </p>
+          </div>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
+            MCA student at Vellore Institute of Technology (VIT), passionate about building full-stack web applications and intelligent AI/ML solutions using Python, Java, React, and LLMs. Always looking for the next interesting problem to solve.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button onclick="openResumeModal()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-purple-50 text-[#0a090f] font-semibold text-sm sm:text-base shadow-lg shadow-white/10 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+              <span>Download Resume</span>
+              <span class="text-base leading-none">↓</span>
+            </button>
+
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/abhilasha0412" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+                 class="w-12 h-12 rounded-2xl bg-[#13111d] border border-purple-500/25 hover:border-purple-500/60 hover:bg-purple-500/15 text-gray-200 hover:text-white flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+              <a href="https://linkedin.com/in/abhilashasahu2003" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"
+                 class="w-12 h-12 rounded-2xl bg-[#13111d] border border-purple-500/25 hover:border-purple-500/60 hover:bg-purple-500/15 text-gray-200 hover:text-white flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5">
+                <i class="fa-brands fa-linkedin-in text-lg"></i>
+              </a>
+              <a href="mailto:abhilashasahu0412@gmail.com" aria-label="Send Email"
+                 class="w-12 h-12 rounded-2xl bg-[#13111d] border border-purple-500/25 hover:border-purple-500/60 hover:bg-purple-500/15 text-gray-200 hover:text-white flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5">
+                <i class="fa-regular fa-envelope text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Circular Portrait Photo Frame -->
+<div class="lg:col-span-5 flex justify-center lg:justify-end">
+  <div id="photoDropZone" class="relative w-fullmax-w-[380px] sm:max-w-[420px] aspect-square group">
+    <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-purple-600/35 via-fuchsia-500/20 to-indigo-500/30 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+    <div class="relative w-full h-full rounded-full bg-[#12101c] border border-purple-500/35 overflow-hidden shadow-2xl flex flex-col items-center justify-center">
+      <!-- Keep your badge, <img> with object-top, fallback, and upload button inside here -->
+            <div class="relative w-full h-full rounded-[2rem] bg-[#12101c] border border-purple-500/35 overflow-hidden shadow-2xl flex flex-col items-center justify-center">
+              <div class="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                <span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[11px] font-medium text-purple-300">
+                  MCA @ VIT '27
+                </span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" title="Available for Opportunities"></span>
+              </div>
+
+              <!-- Tries photo.jpg if present; falls back automatically to built-in portrait graphic -->
+              <img id="profileImagePreview"
+                   src="photo.jpg"
+                   data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'%3E%3Cdefs%3E%3ClinearGradient id='bgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23231b38'/%3E%3Cstop offset='50%25' stop-color='%23141122'/%3E%3Cstop offset='100%25' stop-color='%230b0913'/%3E%3C/linearGradient%3E%3CradialGradient id='auraGlow' cx='50%25' cy='38%25' r='45%25'%3E%3Cstop offset='0%25' stop-color='%23a855f7' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23a855f7' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='blazerGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23191824'/%3E%3Cstop offset='100%25' stop-color='%230d0c14'/%3E%3C/linearGradient%3E%3ClinearGradient id='shirtGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e9e5ff'/%3E%3Cstop offset='100%25' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='skinGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e5b393'/%3E%3Cstop offset='100%25' stop-color='%23cf9674'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='800' fill='url(%23bgGrad)'/%3E%3Cellipse cx='300' cy='310' rx='240' ry='260' fill='url(%23auraGlow)'/%3E%3Cg opacity='0.14' stroke='%23c084fc' stroke-width='1'%3E%3Cline x1='120' y1='0' x2='120' y2='800'/%3E%3Cline x1='240' y1='0' x2='240' y2='800'/%3E%3Cline x1='360' y1='0' x2='360' y2='800'/%3E%3Cline x1='480' y1='0' x2='480' y2='800'/%3E%3Cline x1='0' y1='200' x2='600' y2='200'/%3E%3Cline x1='0' y1='400' x2='600' y2='400'/%3E%3Cline x1='0' y1='600' x2='600' y2='600'/%3E%3C/g%3E%3Cpath d='M165 250 C165 130, 435 130, 435 250 L468 720 L132 720 Z' fill='%23120f1d'/%3E%3Cpath d='M110 800 C118 615, 195 545, 300 545 C405 545, 482 615, 490 800 Z' fill='url(%23blazerGrad)' stroke='%23a855f7' stroke-opacity='0.25' stroke-width='1.5'/%3E%3Cpolygon points='252,548 348,548 300,735' fill='url(%23shirtGrad)'/%3E%3Cpath d='M252 548 L300 635 L278 655 Z' fill='%231e1b2e'/%3E%3Cpath d='M348 548 L300 635 L322 655 Z' fill='%231e1b2e'/%3E%3Cpath d='M270 455 L330 455 L336 555 L300 585 L264 555 Z' fill='url(%23skinGrad)'/%3E%3Cpath d='M198 305 C198 195, 402 195, 402 305 C402 415, 355 482, 300 482 C245 482, 198 415, 198 305 Z' fill='url(%23skinGrad)'/%3E%3Cpath d='M196 300 C196 175, 404 175, 404 300 C404 252, 368 228, 336 226 C312 224, 290 232, 268 242 C236 256, 206 276, 196 300 Z' fill='%23120f1d'/%3E%3Cpath d='M198 295 C182 385, 174 520, 178 690 L215 690 C212 525, 212 395, 214 315 Z' fill='%23120f1d'/%3E%3Cpath d='M402 295 C418 385, 426 520, 422 690 L385 690 C388 525, 388 395, 386 315 Z' fill='%23120f1d'/%3E%3Cg stroke='%23e9d5ff' stroke-width='2.6' fill='rgba(255,255,255,0.06)'%3E%3Cpath d='M222 306 C222 286, 286 286, 288 308 C290 336, 268 348, 254 348 C236 348, 222 332, 222 306 Z'/%3E%3Cpath d='M312 308 C314 286, 378 286, 378 306 C378 332, 364 348, 346 348 C332 348, 310 336, 312 308 Z'/%3E%3Cline x1='288' y1='310' x2='312' y2='310'/%3E%3C/g%3E%3Cellipse cx='255' cy='316' rx='11' ry='7' fill='%231e1b2e'/%3E%3Ccircle cx='257' cy='315' r='3' fill='%23ffffff'/%3E%3Cellipse cx='345' cy='316' rx='11' ry='7' fill='%231e1b2e'/%3E%3Ccircle cx='347' cy='315' r='3' fill='%23ffffff'/%3E%3Cpath d='M232 288 Q256 276 280 288' stroke='%23120f1d' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M320 288 Q344 276 368 288' stroke='%23120f1d' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M298 326 Q292 362 306 372' stroke='%23b57958' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M268 404 Q300 424 332 404' stroke='%239d4b5a' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M270 405 Q300 415 330 405' stroke='%23ffffff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+                   alt="Abhilasha Sahu Portrait"
+                   onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.classList.add('hidden'); document.getElementById('defaultAvatarPlaceholder').classList.remove('hidden'); }"
+                   class="w-full h-full object-cover object-center" />
+
+              <div id="defaultAvatarPlaceholder" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#181429] via-[#110f1c] to-[#0c0a12] relative">
+                <div class="absolute inset-0 architectural-grid opacity-50 pointer-events-none"></div>
+                <div class="relative z-10 w-28 h-28 rounded-full bg-gradient-to-tr from-purple-600/30 to-fuchsia-500/20 border border-purple-400/40 flex items-center justify-center shadow-neon mb-5">
+                  <svg class="w-16 h-16 text-purple-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="36" r="16" stroke="currentColor" stroke-width="3.5" fill="rgba(168,85,247,0.18)"/>
+                    <path d="M22 82C22 66.536 34.536 56 50 56C65.464 56 78 66.536 78 82" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="rgba(168,85,247,0.14)"/>
+                  </svg>
+                </div>
+                <p class="relative z-10 font-display font-semibold text-white text-lg">Abhilasha Sahu</p>
+                <p class="relative z-10 text-xs text-gray-400 mt-1 max-w-[220px] leading-relaxed">
+                  Place <code class="text-purple-300">photo.jpg</code> in your folder or preview locally below
+                </p>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-4 z-20 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <label for="photoUploadInput" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0a090f]/85 hover:bg-purple-600/90 backdrop-blur-md border border-purple-500/40 text-xs font-medium text-gray-200 hover:text-white transition-all duration-300 shadow-lg">
+                  <i class="fa-solid fa-camera text-purple-400"></i>
+                  <span id="uploadBtnText">Preview Local Photo</span>
+                </label>
+                <input type="file" id="photoUploadInput" accept="image/*" class="hidden" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 lg:mt-16 flex justify-center">
+        <a href="#about" class="flex flex-col items-center gap-2 text-gray-400 hover:text-purple-400 transition-colors animate-scroll-hint">
+          <span class="text-[11px] font-semibold tracking-[0.28em] uppercase">SCROLL</span>
+          <div class="w-5 h-8 rounded-full border border-white/20 flex justify-center pt-1.5">
+            <span class="w-1 h-2 rounded-full bg-purple-400"></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 1: ABOUT ME & EDUCATION -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-6 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-purple-400">01 / INTRODUCTION</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">About Me &amp; Education</h2>
+        </div>
+        <div class="h-px flex-1 bg-gradient-to-r from-purple-500/40 to-transparent md:ml-8 hidden md:block"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/40 p-8 sm:p-10 transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
+            <i class="fa-solid fa-terminal text-lg"></i>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-4">
+            Bridging Scalable Full-Stack Engineering &amp; Applied AI
+          </h3>
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+            I am <span class="text-white font-semibold">Abhilasha Sahu</span>, an aspiring Software Developer and AI/ML Engineer based in <span class="text-purple-300">Odisha, India</span>. Currently pursuing my <span class="text-white font-medium">Master of Computer Applications (MCA)</span> at <span class="text-white font-medium">Vellore Institute of Technology (2025–2027)</span> with a current CGPA of <span class="text-purple-400 font-semibold">8.05/10</span>. I specialize in turning complex ideas into scalable web platforms and RAG-powered AI tools.
+          </p>
+
+          <div class="mt-8 pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div>
+              <p class="text-2xl font-display font-bold text-white">8.05<span class="text-purple-400 text-lg">/10</span></p>
+              <p class="text-xs text-gray-400 mt-0.5">Current MCA CGPA</p>
+            </div>
+            <div>
+              <p class="text-2xl font-display font-bold text-white">200<span class="text-purple-400 text-lg">+</span></p>
+              <p class="text-xs text-gray-400 mt-0.5">DSA Problems Solved</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <p class="text-2xl font-display font-bold text-white">Top 5</p>
+              <p class="text-xs text-gray-400 mt-0.5">VIBEHACK Finalist</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex-1 rounded-3xl bg-[#111019] border border-purple-500/25 hover:border-purple-500/50 p-7 sm:p-8 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-semibold border border-purple-500/25">
+                  Postgraduate (PG)
+                  2025 – 2027
+                </span>
+                <span class="text-xs font-mono text-gray-400">CGPA: 8.05/10</span>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-purple-400 shrink-0 mt-1">
+                  <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-white leading-snug">
+                    Master of Computer Applications (MCA)
+                  </h4>
+                  <p class="text-purple-300 text-sm font-medium mt-1">
+                    Vellore Institute of Technology (VIT)
+                  </p>
+                  <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                    Focused on Full-Stack Web Architecture, Data Structures &amp; Algorithms, Database Systems, and Artificial Intelligence / LLMs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- B.Sc. Card (Fills the extra vertical space cleanly) -->
+          <div class="flex-1 rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/45 p-7 sm:p-8 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-semibold border border-purple-500/25">
+                  Undergraduate (UG)
+                </span>
+                <span class="text-xs font-mono text-gray-400">CGPA: 8.7/10</span>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-purple-400 shrink-0 mt-1">
+                  <i class="fa-solid fa-university text-lg"></i>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-white leading-snug">
+                    Bachelor of Science (B.Sc.)
+                    ComputerScience(Hons.)
+                  </h4>
+                  <p class="text-purple-300 text-sm font-medium mt-1">
+                    Berhampur University
+                  </p>
+                  <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                    Graduated with an 8.7 CGPA, building strong analytical, mathematical, and problem-solving foundations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/40 p-6 sm:p-7 transition-all duration-300 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                <i class="fa-solid fa-location-dot text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs text-gray-400 uppercase tracking-wider font-medium">Base Location</p>
+                <p class="font-display text-base font-bold text-white mt-0.5">Odisha, India</p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+              Available for Roles
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 2: FEATURED PROJECTS -->
+    <section id="projects" class="py-24 max-w-7xl mx-auto px-6 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-purple-400">02 / SELECTED WORK</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Featured Projects</h2>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md">
+          Production-ready full-stack platforms and RAG-enabled AI systems built from scratch.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <article class="group rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-microphone-lines text-lg"></i>
+              </div>
+              <a href="https://tinyurl.com/3bp6dm44" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-purple-600 text-gray-200 hover:text-white border border-white/10 hover:border-purple-500 text-xs font-medium transition-all">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub Repo</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors mb-3">
+              AI Meeting Intelligence
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Full-stack AI meeting intelligence platform using Python, FastAPI, React, and Whisper to convert audio into searchable, timestamped transcripts. Features Groq LLM executive summaries, action items with assignees/deadlines, sentiment insights, and a ChromaDB + Sentence Transformers RAG chatbot for source-grounded Q&amp;A.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">React</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">Whisper</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">Groq LLM</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">RAG</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">ChromaDB</span>
+          </div>
+        </article>
+
+        <article class="group rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-file-shield text-lg"></i>
+              </div>
+              <a href="https://tinyurl.com/kaw6bdwd" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-purple-600 text-gray-200 hover:text-white border border-white/10 hover:border-purple-500 text-xs font-medium transition-all">
+                <i class="fa-brands fa-github"></i>
+                <span>Live Demo</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors mb-3">
+              AI Resume Screening &amp; ATS Analyzer
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              AI-powered ATS scoring and role-matching web app built with Python, Streamlit, Scikit-learn, and NLP. Supports PDF resume parsing (PyPDF2), skill extraction, keyword gap analysis, tailored improvement suggestions, and automated ReportLab PDF reports.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">Streamlit</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">Scikit-learn</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">NLP</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">PyPDF2</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">ReportLab</span>
+          </div>
+        </article>
+
+        <article class="group rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-shield-heart text-lg"></i>
+              </div>
+              <a href="https://github.com/abhilasha0412/SheSecure" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-600/20 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/40 hover:border-purple-500 text-xs font-medium transition-all">
+                <span>GitHub Repo</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors mb-3">
+              SheSecure – Women Safety &amp; Emergency Support Platform
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Full-stack safety web application built with Python, Django, HTML, CSS, JavaScript, and SQLite. Includes Emergency SOS, Safe Places Radar, Walk With Me journey tracking, Guardian Network, Fake Call Simulator, Evidence Vault, authentication, digital medical ID, and national emergency helpline access.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">Django</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">HTML</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">CSS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-xs font-medium">SQLite</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 3: TECHNICAL SKILLS -->
+    <section id="skills" class="py-24 max-w-7xl mx-auto px-6 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-purple-400">03 / CAPABILITIES</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Technical Skills</h2>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md">
+          Core languages, frameworks, databases, and applied AI tools across the stack.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/40 p-7 sm:p-8 transition-all duration-300">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <i class="fa-solid fa-code text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Programming Languages</h3>
+              <p class="text-xs text-gray-400">Core software &amp; algorithmic foundations</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-xl bg-[#171524] border border-purple-500/25 text-gray-100 text-sm font-medium">Python</span>
+            <span class="px-4 py-2 rounded-xl bg-[#171524] border border-purple-500/25 text-gray-100 text-sm font-medium">Java</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/40 p-7 sm:p-8 transition-all duration-300">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <i class="fa-solid fa-server text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Backend Technologies</h3>
+              <p class="text-xs text-gray-400">APIs, microservices &amp; server architectures</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Django</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Spring Boot</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Core Java / JDBC / Servlet</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Node.js</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Express.js</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">FastAPI</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/40 p-7 sm:p-8 transition-all duration-300">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <i class="fa-solid fa-layer-group text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Frontend Technologies</h3>
+              <p class="text-xs text-gray-400">Responsive interfaces &amp; interactive client apps</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">React</span>
+            <span class="px-4 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">JavaScript</span>
+            <span class="px-4 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">HTML</span>
+            <span class="px-4 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">CSS</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/40 p-7 sm:p-8 transition-all duration-300">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <i class="fa-solid fa-brain text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Databases &amp; AI Tools</h3>
+              <p class="text-xs text-gray-400">Data stores, vector search, LLMs &amp; ML pipelines</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">MySQL</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">MongoDB</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">SQLite</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-purple-500/25 text-purple-200 text-sm font-medium transition-colors">ChromaDB</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Whisper</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-purple-500/25 text-purple-200 text-sm font-medium transition-colors">Groq LLM</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">Scikit-learn</span>
+            <span class="px-3.5 py-2 rounded-xl bg-[#171524] border border-white/10 hover:border-purple-500/40 text-gray-200 text-sm font-medium transition-colors">NLP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 4: ACHIEVEMENTS & CERTIFICATIONS -->
+    <section id="achievements" class="py-24 max-w-7xl mx-auto px-6 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-purple-400">04 / MILESTONES</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Achievements &amp; Certifications</h2>
+        </div>
+        <div class="h-px flex-1 bg-gradient-to-r from-purple-500/40 to-transparent md:ml-8 hidden md:block"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/45 p-7 flex items-start gap-5 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 mt-0.5">
+            <i class="fa-solid fa-code-branch text-lg"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Problem Solving</span>
+            <p class="text-white font-medium text-base mt-1 leading-relaxed">
+              Solved 200+ DSA problems on LeetCode and GeeksforGeeks.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#111019] border border-purple-500/30 hover:border-purple-500/60 p-7 flex items-start gap-5 transition-all duration-300 shadow-[0_0_25px_-12px_rgba(168,85,247,0.5)]">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300 shrink-0 mt-0.5">
+            <i class="fa-solid fa-trophy text-lg"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Hackathon • Apr 2026</span>
+            <p class="text-white font-medium text-base mt-1 leading-relaxed">
+              Secured a position among the Top 5 Teams in VIBEHACK Hackathon organized by the Data Science Club (Apr 2026).
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/45 p-7 flex items-start gap-5 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 mt-0.5">
+            <i class="fa-solid fa-rocket text-lg"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Shipped Software</span>
+            <p class="text-white font-medium text-base mt-1 leading-relaxed">
+              Built and deployed 2+ full-stack web applications maintained with Git and GitHub.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/45 p-7 flex items-start gap-5 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 mt-0.5">
+            <i class="fa-solid fa-award text-lg"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Training Programme • Feb 2025</span>
+            <p class="text-white font-medium text-base mt-1 leading-relaxed">
+              Participated in the Entrepreneurship Training Programme organized by Saraswati Degree Vidya Mandir, supported by the Dept. of Science &amp; Technology, Govt. of India (Feb 2025).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION 5: CONTACT ME -->
+    <section id="contact" class="py-24 max-w-7xl mx-auto px-6 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-purple-400">05 / GET IN TOUCH</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Contact Me</h2>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md">
+          Open to Software Developer, Full-Stack, and AI/ML engineering opportunities or collaborations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-[#111019] border border-white/[0.08] p-7 sm:p-8 space-y-6">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Direct Contact Details</h3>
+              <p class="text-sm text-gray-400 mt-1">Reach out directly via email, phone, or social channels.</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#161422] border border-white/[0.06] hover:border-purple-500/35 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Email</p>
+                  <a href="mailto:abhilashasahu0412@gmail.com" class="text-sm text-white hover:text-purple-300 font-medium truncate block">
+                    abhilashasahu0412@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('abhilashasahu0412@gmail.com', 'Email')" aria-label="Copy Email" class="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-purple-500/20 text-gray-400 hover:text-purple-300 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i class="fa-regular fa-copy text-xs"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#161422] border border-white/[0.06] hover:border-purple-500/35 transition-colors">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Phone</p>
+                  <a href="tel:+919114793609" class="text-sm text-white hover:text-purple-300 font-medium">
+                    +91 9114793609
+                  </a>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('+91 9114793609', 'Phone number')" aria-label="Copy Phone" class="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-purple-500/20 text-gray-400 hover:text-purple-300 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i class="fa-regular fa-copy text-xs"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-[#161422] border border-white/[0.06]">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Location</p>
+                <p class="text-sm text-white font-medium">Odisha, India</p>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center gap-3">
+              <a href="https://github.com/abhilasha0412" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-2.5 px-4 rounded-xl bg-[#161422] hover:bg-purple-500/15 border border-white/10 hover:border-purple-500/40 text-xs font-semibold text-gray-300 hover:text-white flex items-center justify-center gap-2 transition-all">
+                <i class="fa-brands fa-github text-sm"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com/in/abhilashasahu2003" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-2.5 px-4 rounded-xl bg-[#161422] hover:bg-purple-500/15 border border-white/10 hover:border-purple-500/40 text-xs font-semibold text-gray-300 hover:text-white flex items-center justify-center gap-2 transition-all">
+                <i class="fa-brands fa-linkedin-in text-sm"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="rounded-3xl bg-[#111019] border border-white/[0.08] hover:border-purple-500/30 p-7 sm:p-9 space-y-5 transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="senderName" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
+                  Name
+                </label>
+                <input type="text" id="senderName" name="name" required placeholder="Your full name"
+                       class="w-full px-4 py-3.5 rounded-2xl bg-[#0b0a11] border border-white/10 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white placeholder-gray-500 text-sm outline-none transition-all" />
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
+                  Email
+                </label>
+                <input type="email" id="senderEmail" name="email" required placeholder="you@example.com"
+                       class="w-full px-4 py-3.5 rounded-2xl bg-[#0b0a11] border border-white/10 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white placeholder-gray-500 text-sm outline-none transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
+                Message
+              </label>
+              <textarea id="senderMessage" name="message" rows="5" required placeholder="Tell me about the role, project, or opportunity..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-[#0b0a11] border border-white/10 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white placeholder-gray-500 text-sm outline-none transition-all resize-none"></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p id="formSuccessBanner" class="hidden text-xs text-emerald-400 font-medium flex items-center gap-2">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Thanks! Your message has been recorded locally. You can also email abhilashasahu0412@gmail.com directly.</span>
+              </p>
+
+              <button type="submit" class="sm:ml-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm shadow-neon hover:shadow-neon-strong transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+                <span>Send Message</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#08070c]">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-lg font-bold text-white">AS<span class="text-purple-500">.</span></span>
+        <span class="text-xs text-gray-500">© 2026 Abhilasha Sahu. All rights reserved.</span>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs text-gray-400">
+        <a href="https://github.com/abhilasha0412" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/abhilashasahu2003" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition-colors">LinkedIn</a>
+        <a href="mailto:abhilashasahu0412@gmail.com" class="hover:text-purple-400 transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESUME PREVIEW & DOWNLOAD MODAL -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#12101d] border border-purple-500/35 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Abhilasha Sahu — Resume Summary</h3>
+          <p class="text-xs text-gray-400">MCA @ VIT (2025–2027) • Full Stack &amp; AI/ML Developer</p>
+        </div>
+        <button onclick="closeResumeModal()" aria-label="Close Modal" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-gray-300">
+        <div class="flex flex-wrap justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <p class="font-display text-xl font-bold text-white">Abhilasha Sahu</p>
+            <p class="text-purple-400 font-medium">Full Stack &amp; AI/ML Developer</p>
+          </div>
+          <div class="text-xs text-gray-400 sm:text-right">
+            <p>abhilashasahu0412@gmail.com</p>
+            <p>+91 9114793609 • Odisha, India</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1.5">Education</h4>
+          <p class="text-white font-medium">Master of Computer Applications (MCA) — Vellore Institute of Technology (2025–2027)</p>
+          <p class="text-xs text-gray-400">Current CGPA: 8.05/10</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1.5">Core Skills</h4>
+          <p class="text-xs leading-relaxed text-gray-300">
+            <strong class="text-white">Languages:</strong> Python, Java •
+            <strong class="text-white">Backend:</strong> Django, Spring Boot, Core Java / JDBC / Servlet, Node.js, Express.js, FastAPI •
+            <strong class="text-white">Frontend:</strong> React, JavaScript, HTML, CSS •
+            <strong class="text-white">Databases &amp; AI:</strong> MySQL, MongoDB, SQLite, ChromaDB, Whisper, Groq LLM, Scikit-learn, NLP
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-2">Projects</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><strong class="text-white">AI Meeting Intelligence:</strong> Full-stack platform (Python, FastAPI, React, Whisper, Groq LLM, ChromaDB RAG) for timestamped transcripts, summaries, action items, sentiment insights, and Q&amp;A.</li>
+            <li><strong class="text-white">AI Resume Screening &amp; ATS Analyzer:</strong> ATS scoring and role-matching app (Python, Streamlit, Scikit-learn, NLP, PyPDF2, ReportLab) with keyword gap analysis and PDF reports.</li>
+            <li><strong class="text-white">SheSecure:</strong> Women safety web app (Python, Django, HTML, CSS, JavaScript, SQLite) featuring Emergency SOS, Safe Places Radar, Walk With Me, Guardian Network, Fake Call Simulator, and Evidence Vault.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1.5">Achievements</h4>
+          <ul class="list-disc list-inside text-xs space-y-1 text-gray-300">
+            <li>Solved 200+ DSA problems on LeetCode and GeeksforGeeks.</li>
+            <li>Top 5 Teams in VIBEHACK Hackathon organized by the Data Science Club (Apr 2026).</li>
+            <li>Built and deployed 2+ full-stack web applications maintained with Git and GitHub.</li>
+            <li>Entrepreneurship Training Programme by Saraswati Degree Vidya Mandir, supported by DST, Govt. of India (Feb 2025).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#0d0b14] border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+        <button onclick="closeResumeModal()" class="px-4 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/10 text-gray-300 text-xs font-semibold transition-colors cursor-pointer">
+          Close
+        </button>
+        <button onclick="printResume()" class="px-4 py-2.5 rounded-full bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/40 text-purple-200 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Save / Print PDF</span>
+        </button>
+        <button onclick="downloadResumeFile()" class="px-5 py-2.5 rounded-full bg-white hover:bg-purple-50 text-[#0a090f] text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-2">
+          <span>Download (.txt)</span>
+          <span>↓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
