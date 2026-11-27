@@ -163,26 +163,36 @@ function downloadResumeFile() {
 
 // Contact Form Submission Feedback
 const contactForm = document.getElementById('contactForm');
-const formSuccessBanner = document.getElementById('formSuccessBanner');
+const formStatus = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
 
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('senderName')?.value.trim();
-    const email = document.getElementById('senderEmail')?.value.trim();
-    const message = document.getElementById('senderMessage')?.value.trim();
-    if (!name || !email || !message) return;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Sending...</span>';
 
-    if (formSuccessBanner) {
-      formSuccessBanner.classList.remove('hidden');
-    }
-    showToast('Message sent to Abhilasha Sahu!');
-    contactForm.reset();
+    try {
+      const response = await fetch('https://formspree.io/f/mrpqvznw', {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
 
-    if (formSuccessBanner) {
-      setTimeout(() => {
-        formSuccessBanner.classList.add('hidden');
-      }, 6000);
+      if (response.ok) {
+        formStatus.textContent = 'Message sent! Thank you for reaching out.';
+        formStatus.className = 'text-sm text-center text-emerald-400 mt-2';
+        contactForm.reset();
+      } else {
+        formStatus.textContent = 'Oops! Something went wrong. Please try again.';
+        formStatus.className = 'text-sm text-center text-rose-400 mt-2';
+      }
+    } catch (error) {
+      formStatus.textContent = 'Network error. Please check your connection.';
+      formStatus.className = 'text-sm text-center text-rose-400 mt-2';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>Send Message</span><span>→</span>';
     }
   });
 }
